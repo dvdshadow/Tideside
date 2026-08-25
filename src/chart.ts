@@ -162,6 +162,7 @@ export function renderTideChart(svg: SVGSVGElement, model: TideChartModel): void
     })
     .join("");
 
+  const showLabels = model.rangeEnd - model.rangeStart < 60 * 3600000;
   const extremes = model.extremes
     .filter((item) => item.t >= model.rangeStart && item.t <= model.rangeEnd)
     .map((item) => {
@@ -169,9 +170,12 @@ export function renderTideChart(svg: SVGSVGElement, model: TideChartModel): void
       const y = yOf(item.v, min, max, height);
       const labelY = item.type === "H" ? y - 14 : y + 18;
       const tag = item.type === "H" ? "High" : "Low";
+      const label = showLabels
+        ? `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}">${tag} ${heightLabel(item.v, model.units)}</text>`
+        : "";
       return `<g class="extreme extreme-${item.type.toLowerCase()}">
         <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" />
-        <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}">${tag} ${heightLabel(item.v, model.units)}</text>
+        ${label}
       </g>`;
     })
     .join("");

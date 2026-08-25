@@ -15,6 +15,8 @@ import {
   formatCountdown,
   formatLongDate,
   gmtDateStamp,
+  isUsDst,
+  observesDst,
   stationMidnightUtc,
 } from "./time.ts";
 import {
@@ -143,7 +145,12 @@ function renderChrome(): void {
   const now = Date.now();
   const { start } = currentWindow(station, now);
   els.stationName.textContent = stationLabel(station);
-  const tz = station.timezone ? ` · ${station.timezone}${station.observedst ? "/DT" : ""}` : "";
+  const tzName = station.timezone
+    ? observesDst(station) && isUsDst(now, station.timezonecorr)
+      ? station.timezone.replace(/ST$/, "DT")
+      : station.timezone
+    : "";
+  const tz = tzName ? ` · ${tzName}` : "";
   const kind = station.tideType ? ` · ${station.tideType} tide` : "";
   els.stationMeta.textContent = `NOAA ${station.id}${tz}${kind} · heights MLLW`;
   els.dateLabel.textContent =
@@ -415,9 +422,6 @@ async function boot(): Promise<void> {
   }
   const startId = persisted.stationId ?? DEFAULT_STATION_ID;
   await selectStation(startId, Boolean(persisted.stationId));
-  if (!persisted.stationId) {
-    void useLocation();
-  }
 }
 
 void boot();
