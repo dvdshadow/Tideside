@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tideside — Tide chart</title>
+    <meta
+      name="description"
+      content="A visually appealing tide tracking app with an interactive NOAA tide chart."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@400;500;560&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23061018' width='32' height='32' rx='8'/%3E%3Cpath d='M4 20c3-4 5-4 8 0s5 4 8 0 5-4 8 0' stroke='%235ce1c5' fill='none' stroke-width='2'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar">
+        <div class="brand">
+          <h1 class="wordmark">Tideside</h1>
+          <span class="tag">Tide chart</span>
+        </div>
+        <div class="top-actions">
+          <button class="search-btn" id="open-search" type="button">Search a station</button>
+          <button class="icon-btn" id="locate" type="button" title="Use my location" aria-label="Use my location">◎</button>
+          <button class="icon-btn" id="units" type="button" title="Toggle units" aria-label="Toggle units">ft</button>
+          <button class="icon-btn" id="favorite" type="button" title="Save station" aria-label="Save station" aria-pressed="false">☆</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <article class="hero-card">
+          <div class="place">
+            <div>
+              <h2 id="station-name">Loading station…</h2>
+              <p id="station-meta">NOAA tide predictions, MLLW</p>
+            </div>
+          </div>
+          <div class="readout">
+            <p class="height"><span id="height-num">—</span><span id="height-unit">ft</span></p>
+            <p class="trend" id="trend"><strong>…</strong><span>Reading the water</span></p>
+          </div>
+          <div class="next-row" id="next-row"></div>
+        </article>
+        <article class="hero-card side-card">
+          <h3>Next tides</h3>
+          <div id="tide-list"></div>
+        </article>
+      </section>
+
+      <section class="chart-card">
+        <div class="chart-toolbar">
+          <div class="date-nav">
+            <button class="icon-btn" id="prev-day" type="button" aria-label="Previous day">‹</button>
+            <div class="date-label" id="date-label">Today</div>
+            <button class="icon-btn" id="next-day" type="button" aria-label="Next day">›</button>
+            <button class="ghost" id="today" type="button">Today</button>
+          </div>
+          <div class="seg" role="group" aria-label="Chart range">
+            <button class="chip" data-range="24h" type="button" aria-pressed="true">24h</button>
+            <button class="chip" data-range="48h" type="button" aria-pressed="false">48h</button>
+            <button class="chip" data-range="7d" type="button" aria-pressed="false">7d</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="footnote">
+          <div id="chart-note">Drag across the chart to read any moment.</div>
+          <div class="status" id="status">Loading NOAA predictions…</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search-panel">
+        <h2 id="search-title" class="visually-hidden" style="position:absolute;left:-9999px">Search tide stations</h2>
+        <input id="search-input" type="search" placeholder="Harbor, city, or NOAA station id" autocomplete="off" />
+        <div class="results" id="results"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
